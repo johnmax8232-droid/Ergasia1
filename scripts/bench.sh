@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Benchmark all four versions on all graphs and write results/timings.csv.
 # Run from the repository root:   bash scripts/bench.sh [reps]        (default 5 repetitions)
-# Optional overrides:  THREADS="1 2 4 8 12"   GRAPHS="k49_norm_10NN:7 com-Amazon:8 coPapersDBLP:8"
+# Optional overrides:  THREADS="1 2 4 8 12"   GRAPHS="k49_norm_10NN:6 com-Amazon:8 coPapersDBLP:8"   OUT=results/other.csv
 # (graph:L pairs). Needs the binaries built as in the README of this repository:
 #   seq/main_seq  omp/main_omp  pthreads/main_pt  cilk/main_cilk  and omp/cmpbin.c
 # Order of the loops: repetition > version > threads, so slow drifts of the machine (temperature,
@@ -10,8 +10,8 @@
 set -u
 REPS=${1:-5}
 THREADS=${THREADS:-"1 2 4 8 12"}
-GRAPHS=${GRAPHS:-"k49_norm_10NN:7 com-Amazon:8 coPapersDBLP:8"}
-OUT=results/timings.csv
+GRAPHS=${GRAPHS:-"k49_norm_10NN:6 com-Amazon:8 coPapersDBLP:8"}
+OUT=${OUT:-results/timings.csv}
 mkdir -p results
 gcc -O2 -o results/cmpbin omp/cmpbin.c -lm || exit 1
 echo "graph,n,nnz,L,version,threads,rep,P,attraction,build,masses,walk,gradient,total,agree" > "$OUT"

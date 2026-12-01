@@ -1,2 +1,15 @@
 starter/readdata
 *.o
+seq/main_seq
+omp/main_omp
+pthreads/main_pt
+cilk/main_cilk
+*/cmpbin
+*/crossover
+*/embed
+results/cmpbin
+results/*-seq.bin
+results/*-omp*.bin
+results/*-pt*.bin
+results/*-cilk*.bin
+results/*-th*.bin

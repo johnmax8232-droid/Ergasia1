@@ -12,6 +12,9 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
+#ifdef _OPENMP
+#include <omp.h>
+#endif
 
 static double now(void) {
     struct timespec t;
@@ -45,8 +48,12 @@ int main(int argc, char **argv) {
     double Z;
     qtree T;
 
+    //Parameters
+    int u = (int)S.u;
+    double theta = S.theta;
+
     double t0 = now();
-    compute_P(&A, (int)S.u, beta, P);
+    compute_P(&A, u, beta, P);
     double t1 = now();
     attraction(&A, P, S.Y0, Fa);
     double t2 = now();
@@ -54,14 +61,17 @@ int main(int argc, char **argv) {
     double t3 = now();
     qt_masses(&T);
     double t4 = now();
-    repulsion(&T, S.theta, Fr, &Z);
+    repulsion(&T, theta, Fr, &Z);
     double t5 = now();
     for (int64_t k = 0; k < 2 * n; k++) G[k] = 4.0 * (Fa[k] - Fr[k]);
     double t6 = now();
 
+#ifdef _OPENMP
+    printf("OpenMP threads: %d\n", omp_get_max_threads());
+#endif
     printf("%s: n = %lld, nnz = %lld, u = %g, theta = %g, L = %d\n", argv[1],
-           (long long)n, (long long)W.nnz, S.u, S.theta, L);
-    printf("P: %.4f  attraction: %.4f  build: %.4f  masses: %.4f  walk: %.4f  gradient: %.4f  total: %.4f s\n",
+           (long long)n, (long long)W.nnz, (double)u, theta, L);
+    printf("P: %.6f  attraction: %.6f  build: %.6f  masses: %.6f  walk: %.6f  gradient: %.6f  total: %.6f s\n",
            t1 - t0, t2 - t1, t3 - t2, t4 - t3, t5 - t4, t6 - t5, t6 - t0);
     printf("beta:  rel err = %.3g\n", rel_err(beta, R.beta, n));
     printf("Fattr: rel err = %.3g\n", rel_err(Fa, R.Fattr, 2 * n));
