@@ -185,7 +185,7 @@ GRAPHS="..." THREADS="..." bash scripts/bench.sh 5 2>&1 | tee results/bench.log
                                                  V
                                             repetitions
 
-GRAPHS: k49_norm_10NN:7 com-Amazon:8 coPapersDBLP:8
+GRAPHS: k49_norm_10NN:6 com-Amazon:8 coPapersDBLP:8
 THREADS: 1 2 4 8 12
 
 Those are the defaults if we dont put the GRAPHS and THREADS variables at the start
